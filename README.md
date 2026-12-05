@@ -4,7 +4,7 @@ A business owner shares whatever they have — name and city, social links, a Go
 
 **Golden rule: never invent facts.** Every phone number, price, address and sentence on a generated site can be traced back to a source the owner can see, or to the owner's own answer.
 
-> Demo video: _add link here_ · Design notes: [DECISIONS.md](DECISIONS.md)
+> Demo video (5 min, two real Mumbai restaurants): [watch on Google Drive](https://drive.google.com/file/d/1IN2a73pHxLzIAusaCf4kbuFCC2XU0ChI/view) · Design notes: [DECISIONS.md](DECISIONS.md)
 
 ## How it works
 
