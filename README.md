@@ -92,7 +92,7 @@ Published sites are served at `/s/{slug}` by the same app. To share one from a l
 php artisan test
 ```
 
-35 tests cover the safety-critical pieces: fact verification, the claim checker, normalisation, conflict detection, search/HTML parsing, the SSRF guard, the full research → questions → generation flow (with Gemini, search and web pages faked), editing/undo, regeneration and publishing snapshots.
+36 tests cover the safety-critical pieces: fact verification, the claim checker, normalisation, conflict detection, search/HTML parsing, the SSRF guard, the full research → questions → generation flow (with Gemini, search and web pages faked), editing/undo, regeneration and publishing snapshots.
 
 ## Where things are
 
