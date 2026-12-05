@@ -79,13 +79,50 @@ class ClaimChecker
             fn (string $w) => strlen($w) >= 4 && ! ctype_digit($w) && ! in_array($w, self::GENERIC_WORDS, true) && ! in_array($w, ['with', 'from', 'your', 'have', 'that', 'this', 'just', 'like', 'ours', 'what'], true),
         ));
         if (count($words) >= 1) {
-            $supported = count(array_filter($words, fn (string $w) => str_contains($corpus, ' '.$w) || str_contains($corpus, ' '.rtrim($w, 's').' ') || str_contains($corpus, ' '.Str::singular($w))));
+            $supported = count(array_filter($words, fn (string $w) => $this->isSupported($w, $corpus)));
             if ($supported / count($words) < $minSupport) {
                 return 'is not supported by your facts';
             }
         }
 
         return null;
+    }
+
+    private function isSupported(string $word, string $corpus): bool
+    {
+        if (str_contains($corpus, ' '.$word) || str_contains($corpus, ' '.rtrim($word, 's').' ') || str_contains($corpus, ' '.Str::singular($word))) {
+            return true;
+        }
+
+        foreach ($this->verbStems($word) as $stem) {
+            if (str_contains($corpus, ' '.$stem)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Simple stems so a change of tense is not read as a new claim
+     * ("baked" → "bake", "cooked" → "cook", "baking" → "bake").
+     * Stems shorter than four letters are ignored: they match too much.
+     *
+     * @return list<string>
+     */
+    private function verbStems(string $word): array
+    {
+        $stems = [];
+        if (str_ends_with($word, 'ed')) {
+            $stems[] = substr($word, 0, -1);
+            $stems[] = substr($word, 0, -2);
+        }
+        if (str_ends_with($word, 'ing')) {
+            $stems[] = substr($word, 0, -3);
+            $stems[] = substr($word, 0, -3).'e';
+        }
+
+        return array_values(array_filter(array_unique($stems), fn (string $stem) => strlen($stem) >= 4));
     }
 
     /**

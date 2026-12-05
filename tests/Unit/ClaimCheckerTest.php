@@ -48,4 +48,14 @@ class ClaimCheckerTest extends TestCase
     {
         $this->assertNotNull($this->checker->problem('Enjoy our rooftop seating, live music and craft cocktails.', $this->facts));
     }
+
+    public function test_a_change_of_tense_is_not_a_new_claim(): void
+    {
+        $facts = 'A small neighbourhood bakery that bakes breads, croissants and cakes every day.';
+
+        $this->assertNull($this->checker->problem('Baked every day.', $facts));
+        $this->assertNull($this->checker->problem('Baking breads and cakes.', $facts));
+        $this->assertNotNull($this->checker->problem('Catered weddings and parties.', $facts));
+        $this->assertNotNull($this->checker->problem('Freshly baked every day.', $facts));
+    }
 }
