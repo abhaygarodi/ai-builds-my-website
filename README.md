@@ -50,7 +50,7 @@ A business owner shares whatever they have — name and city, social links, a Go
 Requirements: PHP 8.3+ with `pdo_mysql`, `mbstring`, `curl`, `openssl`, `fileinfo`, `gd`, `intl`, `zip`; Composer 2; MySQL 8.
 
 ```bash
-git clone <this repo> ai-builds-my-website && cd ai-builds-my-website
+git clone https://github.com/abhaygarodi/ai-builds-my-website.git && cd ai-builds-my-website
 composer install
 cp .env.example .env
 php artisan key:generate
