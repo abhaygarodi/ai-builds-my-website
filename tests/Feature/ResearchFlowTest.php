@@ -55,6 +55,7 @@ class ResearchFlowTest extends TestCase
         $phoneQuestion = $project->questions()->where('field', 'phone')->firstOrFail();
         $ownerChoice = $phoneQuestion->options['recommended'];
         $this->assertSame('98200 12345', $phoneQuestion->options['choices'][$ownerChoice]['value']);
+        $this->get(route('projects.show', $project))->assertOk()->assertSee('+91 98200 12345');
 
         $blocked = $project->questions()->where('type', Question::TYPE_BLOCKED_SOURCE)->firstOrFail();
         $address = $project->questions()->where('field', 'address')->firstOrFail();

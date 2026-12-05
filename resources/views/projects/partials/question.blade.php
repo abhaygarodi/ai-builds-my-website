@@ -41,6 +41,7 @@
         @case('conflict')
             @php($multi = $question->options['multi'] ?? false)
             @php($recommended = $question->options['recommended'] ?? null)
+            @php($isPhone = in_array($question->options['key'] ?? $question->field, ['phone', 'whatsapp'], true))
             <input type="hidden" name="{{ $name }}[mode]" value="pick" data-mode>
             @foreach ($question->options['choices'] ?? [] as $i => $choice)
                 <label class="option">
@@ -48,7 +49,7 @@
                            @checked($recommended === $i || ($multi && $recommended === null))
                            onchange="this.closest('.question').querySelector('[data-mode]').value='pick'">
                     <div>
-                        <strong>{{ $choice['value'] }}</strong>
+                        <strong>{{ $isPhone ? app(\App\Services\Research\Normalizer::class)->prettyPhone($choice['value']) : $choice['value'] }}</strong>
                         <div class="src">From: {{ implode(', ', $choice['sources']) }}</div>
                         @if ($recommended === $i)<div class="src"><span class="pill ok">From your own material</span></div>@endif
                     </div>
